@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project-specific ---
+# raw data stays on the local machine (too large for GitHub, see README)
+data/raw/
+# PyCharm editor settings
+.idea/
