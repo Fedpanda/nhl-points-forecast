@@ -2,7 +2,7 @@
 
 This project uses machine learning to forecast how many points an NHL team will earn over the rest of the season. The forecast is made after 10, 20, ... 70 games and then turned into chances for the playoffs. The features describe how a team plays (goals, expected goals, special teams, goalie). The current pace and a regression on the points so far are the benchmarks.
 
-Semester project for Advanced Data Analytics, HEC Lausanne, autumn 2026. Author: Peter Polak. The paper is in `paper.pdf`, the recording is here: ADD LINK
+Semester project for Advanced Data Analytics, HEC Lausanne, autumn 2026. Author: Peter Polak. The paper is in `paper.pdf`, the recording is here: https://drive.google.com/file/d/1Cxn756G-GTed0Rkp4OGuB6mjI_AzVHs2/view?usp=sharing
 
 ## Install
 
