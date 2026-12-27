@@ -1,6 +1,7 @@
-# Builds the two clean tables the rest of the project works from:
-#   data/processed/team_games.parquet    one row per team per regular-season game
-#   data/processed/goalie_games.parquet  one row per goalie per regular-season game
+# Builds the clean tables the rest of the project works from:
+#   data/processed/team_games.parquet     one row per team per regular-season game
+#   data/processed/goalie_games.parquet   one row per goalie per regular-season game
+#   data/processed/playoff_teams.parquet  the teams that made the playoffs, for every season
 # Results and points come from the official NHL file, game stats from MoneyPuck.
 # Stats are kept as counts (not percentages), so they can be added up over games later.
 
@@ -73,10 +74,12 @@ assert (results["points"] == 2 * results["win"] + results["ot_loss"]).all()
 # ---- MoneyPuck game stats ----
 mp = pd.read_csv(RAW / "Game-level All Teams.csv",
                  usecols=["season", "gameId", "team", "gameDate", "situation", "playoffGame"] + STATS)
-mp = mp[(mp["playoffGame"] == 0) & (mp["gameDate"] <= int(LAST_DATE.replace("-", "")))]
-
 # match on team, not home/away: MoneyPuck's home/away column is wrong for Arizona in 2011-2013
 mp["team"] = nhl_team_codes(mp["team"], mp["season"])
+
+# a team that played a playoff game made the playoffs (needed in 07), after that we only keep the regular season
+playoff_teams = mp.loc[mp["playoffGame"] == 1, ["season", "team"]].drop_duplicates()
+mp = mp[(mp["playoffGame"] == 0) & (mp["gameDate"] <= int(LAST_DATE.replace("-", "")))]
 
 # one column per stat and situation, e.g. ev_xGoalsFor for 5-on-5 expected goals
 stats = mp[mp["situation"] == "all"][["gameId", "team"]]
@@ -125,10 +128,12 @@ team_games["team_then"] = team_games["team"]
 team_games["team"] = team_games["team"].replace(RELOCATED)
 team_games["opponent"] = team_games["opponent"].replace(RELOCATED)
 goalie_games["team"] = goalie_games["team"].replace(RELOCATED)
+playoff_teams["team"] = playoff_teams["team"].replace(RELOCATED)
 
 
 # ---- save ----
 PROCESSED.mkdir(parents=True, exist_ok=True)
 team_games.to_parquet(PROCESSED / "team_games.parquet", index=False)
 goalie_games.to_parquet(PROCESSED / "goalie_games.parquet", index=False)
-print("team_games:", team_games.shape, "| goalie_games:", goalie_games.shape)
+playoff_teams.to_parquet(PROCESSED / "playoff_teams.parquet", index=False)
+print("team_games:", team_games.shape, "| goalie_games:", goalie_games.shape, "| playoff_teams:", playoff_teams.shape)

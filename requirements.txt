@@ -1,0 +1,11 @@
+pandas>=2.2
+numpy>=1.26
+pyarrow
+scikit-learn>=1.6,<1.10
+scipy
+matplotlib>=3.9
+seaborn>=0.13
+joblib
+torch>=2.2
+requests
+jupyter
