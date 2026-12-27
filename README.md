@@ -28,7 +28,7 @@ Run the files in `code/` in the order of their numbers. The cleaned data is in t
 | `08_final_test.ipynb` | the final test on 2021-22 to 2025-26 | 2 minutes |
 | `09_complex_models.ipynb` | more complex models for the mistakes we saw in 08 | 10 to 20 minutes |
 | `10_figures.ipynb` | figures and tables of the paper | seconds |
-| `check_leakage.py` | checks that nothing from the future gets into the features and forecasts | less than 1 minute |
+| `check_leakage.py` | checks that nothing from the future gets into the features and forecasts | 1 minute |
 
 `helpers.py` has the functions that more than one file needs. The scripts run with `python code/04_features.py`, the notebooks in Jupyter or with
 
@@ -52,7 +52,7 @@ The times are for a normal computer, no GPU is needed. The saved outputs were ma
   - goalies, season 2025-26: `Goalies_2025.csv`
 - **NHL** (https://api.nhle.com/stats/rest/en/team/summary): official results of all regular-season games, downloaded by `01_get_results.py`. We found no separate licence for this API, so the terms of service of NHL.com apply (https://www.nhl.com/info/terms-of-service). They only allow personal, non-commercial use, and we only use the data for this course project.
 
-We downloaded the data on 22 December 2026 and use games up to 20 December 2026. MoneyPuck updates its files, so a new download can differ a little. The tables in `data/processed/` are the version we used.
+We last downloaded the MoneyPuck data on 22 December 2026, to have the newest version, and we use games up to 20 December 2026. MoneyPuck updates its files, so a new download can differ a little. The tables in `data/processed/` are the version we used.
 
 ## Tools
 
